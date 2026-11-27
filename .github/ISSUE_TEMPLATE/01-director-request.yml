@@ -1,0 +1,51 @@
+name: Solicitação do diretor
+description: Registrar um pedido novo do Punch Battle com escopo e critérios claros.
+title: "[Pedido] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Registre o pedido como foi feito. O Orquestrador dividirá o trabalho e preparará os pacotes para transferência manual às conversas gratuitas Claude.
+  - type: textarea
+    id: original_request
+    attributes:
+      label: Pedido original
+      description: O que você quer que o estúdio realize?
+      placeholder: Cole ou transcreva o pedido do diretor sem alterar o sentido.
+    validations:
+      required: true
+  - type: textarea
+    id: project_context
+    attributes:
+      label: Contexto do projeto
+      description: Decisões já aprovadas, arquivos, sistemas ou manifestações relevantes.
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Limites e decisões protegidas
+      description: O que deve ser preservado? Há algo que exige aprovação do diretor?
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: Como saberemos que o resultado está pronto?
+    validations:
+      required: true
+  - type: textarea
+    id: departments
+    attributes:
+      label: Departamentos sugeridos (opcional)
+      description: Se souber, liste os nomes das pastas dentro de agents/.
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: Arquivos ou Issues de referência
+      description: Informe caminhos relativos ao repositório e/ou links para Issues relacionadas.
+    validations:
+      required: false

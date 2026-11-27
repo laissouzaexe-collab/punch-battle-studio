@@ -1,0 +1,68 @@
+name: Entrega de especialista
+description: Registrar proposta, especificação, implementação ou bloqueio de um departamento.
+title: "[Entrega] "
+body:
+  - type: input
+    id: parent_issue
+    attributes:
+      label: Issue da solicitação principal
+      placeholder: "#123 ou URL"
+    validations:
+      required: true
+  - type: dropdown
+    id: department
+    attributes:
+      label: Departamento
+      options:
+        - "01 — Direção criativa"
+        - "02 — Manifestações 3D"
+        - "03 — Design de combate"
+        - "04 — Pedestais"
+        - "05 — Animações"
+        - "06 — VFX e áudio"
+        - "07 — Cenários"
+        - "08 — Interface e UX"
+        - "09 — Engenharia"
+        - "10 — QA e testes"
+        - "11 — Orquestrador"
+    validations:
+      required: true
+  - type: dropdown
+    id: result_state
+    attributes:
+      label: Estado da entrega
+      options:
+        - Proposta
+        - Especificação
+        - Alteração local
+        - Revisão/teste
+        - Bloqueado
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumo e resultado
+      description: O que foi feito ou proposto? Diferencie fatos de hipóteses.
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Arquivos, links ou instruções
+      description: Cite caminhos, PRs, links ou passos para aplicar a entrega.
+    validations:
+      required: false
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verificação e evidências
+      description: Quais testes/checagens foram realmente feitos? Inclua resultados ou explique por que não se aplicam.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependências, pendências e riscos
+    validations:
+      required: false
