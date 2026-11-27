@@ -58,6 +58,12 @@ Após decisão do diretor, o Orquestrador registra as decisões duradouras em `T
 - Não marque trabalho como distribuído até que a pessoa tenha colado o pacote na conversa correta. Não marque concluído sem evidência.
 - O gerador não cria Issues automaticamente nem transmite conteúdo para GitHub/Claude. Isso evita depender de permissões, credenciais e APIs; o usuário publica as Issues e encaminha os pacotes.
 
+## Alternativa: executar departamentos automaticamente por API
+
+A primeira versão do runtime híbrido está em `runtime/`. Ela permite enviar uma tarefa JSON aos departamentos configurados por meio de uma API compatível com OpenAI, executar mais de um departamento ao mesmo tempo e salvar as entregas em `work/runs/`. Consulte `runtime/README.md`.
+
+Esse caminho usa uma chave de API do provedor escolhido e não conecta as 11 contas pessoais do Claude. Para publicar resultados numa Issue, a opção `--publish` precisa ser informada explicitamente e requer um token GitHub com permissão mínima. Comece com poucos departamentos para controlar limites e revisar qualidade.
+
 ## Referências de uso
 
 GitHub Issue Forms são definidos por arquivos YAML em `.github/ISSUE_TEMPLATE/` e transformam respostas dos campos em corpo de Issue. Consulte a documentação oficial antes de alterar o formato: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
