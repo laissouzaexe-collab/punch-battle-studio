@@ -96,5 +96,20 @@ A issue continua sendo a fonte do estado; rótulos não substituem seu históric
 
 **Etapa C — Execução multiagente automática:** só após escolher e testar um executor que possa autenticar-se com segurança no GitHub e chamar modelos/contas dentro dos termos e limites do fornecedor. O custo, a elegibilidade de APIs e a autenticação precisam ser validados antes de prometer custo zero. Não armazenar credenciais de contas Claude pessoais em Actions.
 
+## Etapa D — Runtime híbrido local (primeira versão)
+
+O diretório `runtime/` contém um executor Node.js local que:
+- lê uma tarefa JSON e os prompts mestres dos departamentos;
+- inclui o contexto compartilhado do projeto;
+- executa departamentos habilitados em paralelo, com limite de concorrência e intervalo de chamadas;
+- salva respostas e metadados em `work/runs/`;
+- pode publicar comentários em uma Issue apenas quando iniciado explicitamente com `--publish`.
+
+O primeiro adaptador usa o formato OpenAI Chat Completions. A configuração de exemplo usa OpenRouter com `openrouter/free`; modelos gratuitos e limites podem mudar e não há garantia de disponibilidade. Também há instruções para o endpoint compatível da Gemini API, cujo nível gratuito pode usar conteúdo para melhoria dos produtos. O runtime não controla as contas Claude pessoais.
+
+Limites desta versão: dependências entre etapas ainda não são executadas como grafo; `dependsOn` é repassado como contexto. O runtime não cria PRs, não faz commits e não executa Roblox Studio. Resultados são propostas de IA que exigem revisão humana.
+
+Consulte `runtime/README.md` para instalação, configuração e execução.
+
 ## Próxima validação
 A escolha de custo zero com conversas separadas foi confirmada. Começar por uma conversa do Orquestrador: colar `00-ORQUESTRADOR.md`, pedir um plano para uma tarefa controlada e registrar o pacote/revisão usados. Encaminhar manualmente uma subtarefa a um especialista, registrar sua entrega na Issue e avaliar se o contexto foi suficiente antes de escalar para as demais contas.
