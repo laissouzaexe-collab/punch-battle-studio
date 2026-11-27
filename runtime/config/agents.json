@@ -1,0 +1,19 @@
+{
+  "defaults": {
+    "enabled": true,
+    "model": null
+  },
+  "departments": {
+    "01-creative-director": { "enabled": true, "model": null },
+    "02-3d-manifestations": { "enabled": true, "model": null },
+    "03-combat-design": { "enabled": true, "model": null },
+    "04-pedestals": { "enabled": true, "model": null },
+    "05-animation": { "enabled": true, "model": null },
+    "06-vfx-audio": { "enabled": true, "model": null },
+    "07-environments": { "enabled": true, "model": null },
+    "08-interface-ux": { "enabled": true, "model": null },
+    "09-engineering": { "enabled": true, "model": null },
+    "10-qa-testing": { "enabled": true, "model": null },
+    "11-orchestrator": { "enabled": true, "model": null }
+  }
+}

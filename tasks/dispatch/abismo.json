@@ -1,0 +1,34 @@
+{
+  "id": "PB-ABISMO-001",
+  "title": "Soco do Abismo — conceito inicial",
+  "githubIssue": "",
+  "originalRequest": "Faça o soco do Abismo.",
+  "constraints": [
+    "Punch Battle é baseado em SOCOS; não transformar a manifestação em uma luva convencional.",
+    "A manifestação pode ser surreal, exótica e sobrenatural; Gravitas, Cronos, Dharma e Sombras são referências, não limites.",
+    "Não alterar conceitos existentes nem presumir sistemas de combate, arquivos, APIs ou arquitetura já implementados.",
+    "Toda mecânica ou número sem dados reais deve ser identificado como proposta/hipótese de protótipo.",
+    "Esta etapa produz propostas de design. Engenharia só começa após revisão do diretor e inspeção do projeto Roblox."
+  ],
+  "acceptanceCriteria": [
+    "A identidade do Abismo é original, reconhecível e claramente ligada a um soco sobrenatural.",
+    "A proposta explica como a manifestação aparece e como o jogador percebe o ataque.",
+    "A mecânica tem objetivo de combate, risco/recompensa, contra-jogo e parâmetros a validar.",
+    "Fatos, hipóteses e decisões que exigem aprovação do diretor estão separados."
+  ],
+  "contextFiles": [],
+  "assignments": [
+    {
+      "department": "01-creative-director",
+      "taskBrief": "Crie a direção criativa inicial da manifestação Abismo. Proponha três conceitos visuais realmente distintos para a presença do Abismo e para o momento do soco; recomende um deles e explique por quê. Não limite a manifestação a um objeto equipado na mão. Defina tema, silhueta, materiais/paleta, comportamento em repouso e no ataque, legibilidade em jogo e critérios visuais para os departamentos seguintes. Marque como proposta, ainda sem aprovação do diretor.",
+      "deliverable": "Proposta criativa estruturada com três opções e uma recomendação, incluindo silhueta e apresentação do soco.",
+      "dependsOn": []
+    },
+    {
+      "department": "03-combat-design",
+      "taskBrief": "Explore a mecânica central de um soco chamado Abismo em paralelo à criação visual. Desenvolva até duas direções de combate inspiradas em vazio/profundidade/atração/ausência, sem assumir qual conceito visual será escolhido. Para cada direção, descreva entrada, sequência, janela de acerto, risco/recompensa, resposta defensiva e contra-jogo. Não invente os sistemas atuais do jogo. Se usar números, marque-os como hipótese de protótipo e proponha como validar. Recomende uma direção e liste as decisões que dependem do diretor ou da futura direção criativa.",
+      "deliverable": "Duas propostas mecânicas comparáveis e uma recomendação, com estados do ataque e plano de validação.",
+      "dependsOn": []
+    }
+  ]
+}

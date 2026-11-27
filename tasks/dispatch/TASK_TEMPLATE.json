@@ -1,0 +1,21 @@
+{
+  "id": "PB-EXEMPLO-001",
+  "title": "Título curto da solicitação",
+  "githubIssue": "https://github.com/laissouzaexe-collab/punch-battle-studio/issues/NUMERO",
+  "originalRequest": "Cole aqui o pedido original do diretor, sem resumir nem mudar seu sentido.",
+  "constraints": [
+    "Registre limites de produto e decisões já aprovadas."
+  ],
+  "acceptanceCriteria": [
+    "Escreva um resultado observável e verificável."
+  ],
+  "contextFiles": [],
+  "assignments": [
+    {
+      "department": "01-creative-director",
+      "taskBrief": "Descreva a entrega específica deste departamento.",
+      "deliverable": "Descreva o arquivo, especificação ou proposta esperada.",
+      "dependsOn": []
+    }
+  ]
+}
