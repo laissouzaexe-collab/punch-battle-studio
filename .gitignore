@@ -1,1 +1,4 @@
 /work/dispatch/
+/work/runs/
+/runtime/.env
+/runtime/node_modules/
