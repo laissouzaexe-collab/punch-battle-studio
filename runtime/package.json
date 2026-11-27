@@ -1,0 +1,14 @@
+{
+  "name": "punch-battle-studio-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local hybrid multi-agent task runner for Punch Battle Studio",
+  "type": "module",
+  "scripts": {
+    "dispatch": "node src/cli.js dispatch",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
