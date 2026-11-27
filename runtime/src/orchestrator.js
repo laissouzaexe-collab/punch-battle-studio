@@ -19,14 +19,17 @@ export async function dispatchTask({ taskFile, repoRoot, config, publish = false
   validateTask(task);
   const agentsPath = path.join(repoRoot, "runtime/config/agents.json");
   const agentConfig = JSON.parse(fs.readFileSync(agentsPath, "utf8"));
+  for (const item of task.assignments) {
+    if (!Object.hasOwn(agentConfig.departments, item.department)) {
+      throw new Error(`Departamento não configurado/permitido: ${item.department}`);
+    }
+  }
+  const assignments = task.assignments.filter(item => agentConfig.departments[item.department].enabled !== false);
+  if (assignments.length === 0) throw new Error("Nenhum departamento habilitado para esta tarefa.");
+  const sharedContext = readContext(repoRoot, [...SHARED_FILES, ...(task.contextFiles || [])]);
   const outputDir = path.join(repoRoot, "work/runs", `${safeName(task.id)}-${new Date().toISOString().replace(/[:.]/g, "-")}`);
   fs.mkdirSync(outputDir, { recursive: true });
   const provider = new OpenAICompatibleProvider(config);
-  const sharedContext = readContext(repoRoot, [...SHARED_FILES, ...(task.contextFiles || [])]);
-  const assignments = task.assignments.filter(item => {
-    const department = agentConfig.departments[item.department] || agentConfig.defaults || {};
-    return department.enabled !== false;
-  });
   const state = {
     taskId: task.id,
     title: task.title,
@@ -43,7 +46,7 @@ export async function dispatchTask({ taskFile, repoRoot, config, publish = false
       const index = cursor++;
       const assignment = assignments[index];
       const department = assignment.department;
-      const settings = { ...(agentConfig.defaults || {}), ...(agentConfig.departments[department] || {}) };
+      const settings = { ...(agentConfig.defaults || {}), ...agentConfig.departments[department] };
       const promptPath = path.join(repoRoot, "agents", department, "MASTER_PROMPT.md");
       if (!fs.existsSync(promptPath)) {
         state.assignments[index] = { department, status: "failed", error: "MASTER_PROMPT.md não encontrado." };
@@ -132,10 +135,13 @@ function validateTask(task) {
   if (!Array.isArray(task.assignments) || task.assignments.length === 0) throw new Error("A tarefa precisa ter assignments.");
   const seen = new Set();
   for (const assignment of task.assignments) {
-    if (!assignment.department || !assignment.taskBrief) throw new Error("Cada assignment precisa de department e taskBrief.");
+    if (typeof assignment.department !== "string" || typeof assignment.taskBrief !== "string" || !assignment.department.trim() || !assignment.taskBrief.trim()) {
+      throw new Error("Cada assignment precisa de department e taskBrief.");
+    }
     if (seen.has(assignment.department)) throw new Error(`Departamento duplicado: ${assignment.department}`);
     seen.add(assignment.department);
   }
+  if (task.contextFiles !== undefined && !Array.isArray(task.contextFiles)) throw new Error("contextFiles precisa ser uma lista de caminhos.");
 }
 
 function assertInside(root, target) {
